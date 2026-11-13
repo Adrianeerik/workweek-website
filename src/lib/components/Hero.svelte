@@ -1,7 +1,5 @@
 <script>
 	import Button from './Button.svelte';
-	import TestimonialStack from './TestimonialStack.svelte';
-	import { testimonials } from '#lib/data/testimonials.js';
 </script>
 
 <section>
@@ -9,9 +7,6 @@
 		<h1>Looking for a new look for your website?</h1>
 		<p>We got you.</p>
 		<div><Button href="#options">Get Started</Button></div>
-		<div class="review" data-reveal="fade" style:--delay="800ms">
-			<TestimonialStack items={testimonials} />
-		</div>
 	</div>
 	<div class="crop">
 		<img src="/images/hero-1.webp" srcset="/images/hero-1-500.webp 500w, /images/hero-1.webp 576w" sizes="(max-width: 991px) 100vw, 33vw" alt="" data-reveal="shrink" style:--delay="400ms" />
@@ -25,15 +20,14 @@
 	section {
 		display: grid;
 		grid-template-columns: 67% 33%;
-		min-height: 80vh; /* grows with the testimonial stack instead of squeezing it */
-		overflow-x: clip; /* a testimonial card flying out can't widen the page */
+		height: 80vh;
 	}
 	.copy {
 		grid-row: span 2;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: 6rem 7vw 6rem var(--gutter);
+		padding: 0 7vw 0 var(--gutter);
 	}
 	h1 {
 		margin-bottom: 1rem;
@@ -54,11 +48,6 @@
 		height: 100%;
 		object-fit: cover;
 	}
-	.review {
-		width: 100%;
-		max-width: 520px;
-		margin-top: 4rem;
-	}
 
 	@media (min-width: 1440px) {
 		.copy {
@@ -68,22 +57,17 @@
 	@media (max-width: 991px) {
 		section {
 			grid-template-columns: 1fr;
-			grid-template-rows: auto;
-			min-height: 0;
+			grid-template-rows: 50vh auto auto;
+			height: auto;
 		}
 		.copy {
 			grid-row: auto;
-			padding: 6rem var(--gutter) 3rem;
 		}
 		img {
 			height: 20vh;
 		}
 		.crop:nth-child(2) img {
 			object-position: 50% 60%;
-		}
-		.review {
-			max-width: none;
-			margin-top: 3rem;
 		}
 	}
 </style>

@@ -32,6 +32,6 @@ npm run preview   # serve the production build
 - **Change contact email or Calendly link:** `src/lib/site.js`
 - **Change prices, features or FAQs:** `src/lib/data/pricing.js`
 - **Add or edit a portfolio site:** `src/lib/data/work.js` (screenshots go in `static/images/work/`)
-- **Change homepage testimonials:** `src/lib/data/testimonials.js` (currently placeholders)
+- **Testimonials:** not shown on the site right now. `TestimonialStack` and `src/lib/data/testimonials.js` (placeholders) are kept for when real reviews are ready; see `TestimonialStack.md` to put them back.
 - **Change a page's Google title/description:** the `<Seo>` tag at the top of that page's `+page.svelte`
 - **Change home page copy:** the matching section component in `src/lib/components/` (Hero, Services, About, Benefits, Process, Mission, PlansCta)

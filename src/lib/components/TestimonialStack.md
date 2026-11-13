@@ -16,4 +16,7 @@ Clicks during an animation are ignored. Cards behind the top one are `inert` and
 To change the quotes, edit `src/lib/data/testimonials.js`, not this file. The current entries are placeholders.
 
 ## Notes
-All cards share one grid cell, so the stack is as tall as the longest quote. It sits in the Hero copy column under the "Get Started" button. Hero clips horizontally, and at ≤991px so does the deck, so the flying card can't make the page scroll sideways.
+All cards share one grid cell, so the stack is as tall as the longest quote. At ≤991px the deck clips horizontally, so the flying card can't make the page scroll sideways.
+
+## Currently not used
+Removed from the homepage until there are real client reviews. To put it back, render `<TestimonialStack items={testimonials} />` (from `#lib/data/testimonials.js`) where you want it, and give its container `overflow-x: clip` on desktop so the flying card can't widen the page. If it goes back in the Hero under the button, Hero needs `min-height` instead of its fixed `height: 80vh` plus vertical padding, or the stack gets squeezed.
