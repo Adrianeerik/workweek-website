@@ -2,31 +2,45 @@
 // When you change a price, change its `amount` too (Google reads that one).
 import { email, mailto } from '#lib/site.js';
 
-const shared = ['Tailor-made graphic and web design', 'Website forms'];
+// Shown once under the cards, and counted as part of every plan.
+export const included = [
+	'Custom design, made for your brand',
+	'Works well on phones, tablets and desktops',
+	'Contact and inquiry forms',
+	'Set up for Google: page titles, descriptions and a sitemap',
+	'Secure HTTPS',
+	'A report on how your site is doing, every month'
+];
 
 export const plans = [
 	{
+		name: 'Starter',
 		price: '₱1,999/month',
 		amount: 1999, // PHP per month, used in the page's structured data
-		save: 'Save up to ₱12,000 for your first year!',
-		bestFor: 'Best for small to medium businesses',
-		features: ['One custom domain', ...shared, 'Basic strategy and positioning', 'Monthly reports', 'Basic landing page to receive inquiries']
+		save: 'Save up to ₱12,000 in your first year',
+		bestFor: 'For a business that needs a proper website to send people to.',
+		features: ['A landing page built to bring in inquiries', 'One custom domain', 'Basic strategy and positioning']
 	},
 	{
+		name: 'Online Store',
 		price: '₱3,499/month',
-		amount: 3499, // PHP per month, used in the page's structured data
-		save: 'Save up to ₱12,000 for your first year!',
-		bestFor: 'Best for expanding businesses',
-		features: ['Up to 2 domains', ...shared, 'Basic strategy and positioning', 'Monthly reports', 'Simple e-commerce website with checkout via PayMongo']
+		amount: 3499,
+		save: 'Save up to ₱12,000 in your first year',
+		bestFor: 'For a business that’s ready to take orders and payments online.',
+		features: ['An online store with PayMongo checkout', 'Up to 2 domains', 'Basic strategy and positioning']
 	},
 	{
+		name: 'Growth',
 		price: '₱4,499/month',
-		amount: 4499, // PHP per month, used in the page's structured data
-		save: 'Save up to ₱18,000 for your first year!',
-		bestFor: 'Best for funnels and A-list projects',
-		features: ['Up to 3 domains', ...shared, 'Advanced strategy and positioning', 'Monthly reports', 'Full functioning funnel with multiple websites for best SEO']
+		amount: 4499,
+		save: 'Save up to ₱18,000 in your first year',
+		bestFor: 'For a business running ads, or selling more than one product line.',
+		features: ['A sales funnel across several connected websites', 'Up to 3 domains', 'Advanced strategy and positioning']
 	}
 ];
+
+// Not priced on the page: quoted when a client asks.
+export const addons = ['Extra pages', 'Online booking', 'A second language', 'Copywriting', 'Logo and brand kit', 'Extra edit hours'];
 
 const mail = `<a href="${mailto}">${email}</a>`;
 

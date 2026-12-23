@@ -1,7 +1,7 @@
 // /llms.txt (https://llmstxt.org): a plain-Markdown summary of the site for AI assistants and answer engines.
 // Generated at build time from the same data the pages render, so it stays in sync with them.
 import { email, calendly, siteUrl } from '#lib/site.js';
-import { plans, faqs } from '#lib/data/pricing.js';
+import { plans, included, faqs } from '#lib/data/pricing.js';
 import { sites } from '#lib/data/work.js';
 import { plainText } from '#lib/schema.js';
 
@@ -26,9 +26,11 @@ export function GET() {
 
 ## Plans
 
-Monthly website plans for businesses in the Philippines. Prices are negotiable.
+Monthly website plans for businesses in the Philippines. Prices are negotiable. Larger builds and clients outside the Philippines are quoted per project.
 
-${plans.map((p) => `- **${p.price}**: ${p.bestFor}. Includes: ${p.features.join('; ')}. ${p.save}`).join('\n')}
+Every plan includes: ${included.join('; ')}.
+
+${plans.map((p) => `- **${p.name}, ${p.price}**: ${p.bestFor}. Includes: ${p.features.join('; ')}. ${p.save}`).join('\n')}
 
 ## Frequently asked questions
 

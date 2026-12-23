@@ -3,12 +3,13 @@
 
 	/**
 	 * `onselect` runs when the visitor picks this plan; the button then jumps to `href` (the inquiry form).
-	 * @type {{ price: string, save: string, bestFor: string, features: string[], href: string, onselect?: () => void }}
+	 * @type {{ name: string, price: string, save: string, bestFor: string, features: string[], href: string, onselect?: () => void }}
 	 */
-	let { price, save, bestFor, features, href, onselect } = $props();
+	let { name, price, save, bestFor, features, href, onselect } = $props();
 </script>
 
 <article>
+	<span class="name">{name}</span>
 	<h3>{price}</h3>
 	<small>{save}</small>
 	<p>{bestFor}</p>
@@ -23,6 +24,15 @@
 		padding: 1rem;
 		background: var(--surface);
 		box-shadow: 2px 2px 20px -8px var(--shadow);
+	}
+	.name {
+		display: block;
+		margin-bottom: 0.5rem;
+		color: var(--leaf);
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 	}
 	h3 {
 		margin-bottom: 0.4rem;
